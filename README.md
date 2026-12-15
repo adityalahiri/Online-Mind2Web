@@ -1,3 +1,10 @@
+> [!NOTE]
+> **`harbor-parity` branch.** This fork is the original-side harness for the [Harbor Online-Mind2Web adapter](https://github.com/harbor-index/adapters/pull/47), built on upstream commit `1a8db93`. It changes two things:
+> - `harbor_parity/` (new): `run_original.py` runs the adapter's Browser Use runner on the host, `eval_upstream.py` scores with the unmodified upstream `src/run.py`, and `score.py` summarizes the scores.
+> - `src/utils.py`: GPT-5/6-family reasoning models such as `gpt-6-luna` reject `max_tokens` and non-default `temperature`, so for them the judge sends `max_completion_tokens` and leaves temperature at the default. Other models are unchanged. The Harbor adapter vendors the same patch.
+>
+> Reproduction steps are in the adapter's README. Everything below is the upstream README, unchanged.
+
 <h1 align="center"> Online-Mind2Web Benchmark </h1>
 
 <p align="center">
